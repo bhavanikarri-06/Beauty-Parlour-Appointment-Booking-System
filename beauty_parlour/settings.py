@@ -25,6 +25,12 @@ ALLOWED_HOSTS = os.environ.get(
     'localhost,127.0.0.1'
 ).split(',')
 
+CSRF_TRUSTED_ORIGINS = [
+    f"https://{host}"
+    for host in ALLOWED_HOSTS
+    if host.endswith('.onrender.com')
+]
+
 
 # Application definition
 INSTALLED_APPS = [
