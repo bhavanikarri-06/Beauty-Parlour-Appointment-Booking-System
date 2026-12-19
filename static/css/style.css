@@ -1,0 +1,716 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+/* GLOBAL */
+
+:root {
+    --blush-pink: #EAB2C2;
+    --dark-pink: #C87591;
+    --rose-pink: #D88DA4;
+    --light-pink: #F4CFD9;
+    --soft-pink: #FCE3E9;
+    --pale-pink: #FFF5F7;
+    --white: #FFFAFB;
+    --dark-text: #584047;
+    --light-text: #806B72;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--dark-text);
+    background: var(--pale-pink);
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+}
+
+.small-title {
+    color: var(--dark-pink);
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+/* NAVBAR */
+
+.navbar {
+    min-height: 82px;
+    padding: 15px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--soft-pink);
+    position: relative;
+    z-index: 10;
+}
+
+.logo {
+    color: var(--dark-pink);
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.logo span {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-top: 3px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+nav a {
+    color: var(--dark-text);
+    text-decoration: none;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--dark-pink);
+}
+
+.nav-btn {
+    background: var(--dark-pink);
+    color: white !important;
+    padding: 13px 23px;
+    border-radius: 3px;
+}
+
+/* COMMON BUTTON */
+
+.main-btn {
+    display: inline-block;
+    background: var(--dark-pink);
+    color: white;
+    text-decoration: none;
+    padding: 15px 29px;
+    border-radius: 3px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.main-btn:hover {
+    background: #A95F79;
+    transform: translateY(-2px);
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 610px;
+    background-image: url("https://bwsalon.online/assets/interior-CBV6OUYq.jpg");
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 80px 10%;
+    color: white;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(49, 27, 35, 0.72),
+        rgba(49, 27, 35, 0.28)
+    );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 570px;
+}
+
+.hero-content .small-title {
+    color: #FFE1E9;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 6vw, 72px);
+    line-height: 1.13;
+    margin-bottom: 23px;
+    font-weight: 500;
+}
+
+.hero h1 span {
+    color: var(--blush-pink);
+}
+
+.hero-content > p:not(.small-title) {
+    font-size: 15px;
+    line-height: 1.9;
+    color: #FFF2F5;
+    max-width: 480px;
+    margin-bottom: 30px;
+}
+
+.hero-label {
+    position: absolute;
+    z-index: 1;
+    right: 9%;
+    bottom: 35px;
+    display: flex;
+    gap: 12px;
+    color: white;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* WELCOME SECTION */
+
+.welcome {
+    text-align: center;
+    padding: 90px 18%;
+    background: var(--blush-pink);
+}
+
+.welcome h2,
+.section-heading h2,
+.features h2 {
+    font-size: 39px;
+    font-weight: 500;
+    line-height: 1.3;
+    margin-bottom: 20px;
+}
+
+.welcome h2 span,
+.section-heading h2 span,
+.features h2 span,
+.about h2 span {
+    color: #A95F79;
+}
+
+.welcome > p:last-child {
+    max-width: 720px;
+    margin: auto;
+    color: #654B53;
+    font-size: 14px;
+    line-height: 2;
+}
+
+/* SERVICES SECTION */
+
+.services {
+    padding: 85px 8%;
+    background: var(--light-pink);
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading > p:last-child {
+    color: var(--light-text);
+    font-size: 14px;
+}
+
+.service-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.service-card {
+    background: var(--white);
+    overflow: hidden;
+    box-shadow: 0 7px 25px rgba(110, 65, 80, 0.08);
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 30px rgba(110, 65, 80, 0.14);
+}
+
+.service-card img {
+    width: 100%;
+    height: 235px;
+    display: block;
+    object-fit: cover;
+}
+
+.service-info {
+    padding: 23px 19px 25px;
+}
+
+.service-info h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+    color: var(--dark-text);
+}
+
+.service-info p {
+    color: var(--light-text);
+    font-size: 12px;
+    line-height: 1.8;
+    min-height: 65px;
+    margin-bottom: 17px;
+}
+
+.service-info a {
+    color: var(--dark-pink);
+    font-size: 12px;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+/* ABOUT SECTION */
+
+.about {
+    display: flex;
+    align-items: center;
+    gap: 65px;
+    padding: 100px 10%;
+    background: var(--pale-pink);
+}
+
+.about-image,
+.about-content {
+    flex: 1;
+}
+
+.about-image img {
+    width: 100%;
+    height: 440px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    border-radius: 8px;
+}
+
+.about h2 {
+    font-size: 40px;
+    font-weight: 500;
+    line-height: 1.3;
+    margin-bottom: 22px;
+}
+
+.about-content p:not(.small-title) {
+    color: var(--light-text);
+    font-size: 14px;
+    line-height: 2;
+    margin-bottom: 17px;
+}
+
+.about-content .main-btn {
+    margin-top: 10px;
+}
+
+/* FEATURES SECTION */
+
+.features {
+    text-align: center;
+    padding: 80px 8%;
+    background: var(--blush-pink);
+}
+
+.feature-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 42px;
+}
+
+.feature {
+    background: var(--white);
+    padding: 35px 25px;
+    border: 1px solid #E8B6C5;
+}
+
+.feature span {
+    color: var(--dark-pink);
+    font-size: 35px;
+}
+
+.feature h3 {
+    font-size: 21px;
+    margin: 15px 0 10px;
+}
+
+.feature p {
+    color: var(--light-text);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* BOOKING BANNER */
+
+.booking-banner {
+    min-height: 390px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 70px 20px;
+    background:
+        linear-gradient(
+            rgba(65, 36, 47, 0.62),
+            rgba(65, 36, 47, 0.62)
+        ),
+        url("https://liyabeautyskin.dk/assets/hero-salon-kXb_QImc.jpg");
+    background-size: cover;
+    background-position: center;
+    color: white;
+}
+
+.banner-content .small-title {
+    color: #FFDCE6;
+}
+
+.banner-content h2 {
+    font-size: 43px;
+    line-height: 1.3;
+    margin-bottom: 17px;
+    font-weight: 500;
+}
+
+.banner-content > p:not(.small-title) {
+    font-size: 14px;
+    margin-bottom: 27px;
+    color: #FFF0F4;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 45px 20px 25px;
+    background: #553B45;
+    color: white;
+}
+
+footer h2 {
+    color: var(--blush-pink);
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+footer p {
+    color: #F4DFE5;
+    font-size: 12px;
+    line-height: 2;
+}
+
+.footer-line {
+    height: 1px;
+    background: rgba(255,255,255,0.2);
+    max-width: 600px;
+    margin: 25px auto 18px;
+}
+
+footer .copyright {
+    font-size: 11px;
+}
+
+/* BOOKING PAGE */
+
+.booking-page {
+    background: var(--pale-pink);
+}
+
+.booking-hero {
+    min-height: 100vh;
+    padding: 65px 20px 85px;
+    background: linear-gradient(
+        135deg,
+        var(--blush-pink),
+        var(--soft-pink),
+        #E6A6B9
+    );
+}
+
+.booking-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.booking-heading h1 {
+    font-size: 43px;
+    color: var(--dark-text);
+    margin-bottom: 15px;
+}
+
+.booking-heading h1 span {
+    color: #A95F79;
+}
+
+.booking-heading > p:last-child {
+    color: #654B53;
+    line-height: 1.7;
+}
+
+.booking-card {
+    max-width: 760px;
+    margin: auto;
+    background: var(--white);
+    padding: 42px 48px;
+    border-radius: 12px;
+    box-shadow: 0 12px 40px rgba(150, 90, 110, 0.12);
+    border: 1px solid #F8E0E7;
+}
+
+.form-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.form-heading h2 {
+    font-size: 27px;
+    margin-bottom: 9px;
+}
+
+.form-heading p {
+    color: #9B7B84;
+    font-size: 14px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid #EAD2DA;
+    border-radius: 6px;
+    background: #FFFAFB;
+    color: var(--dark-text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--dark-pink);
+    box-shadow: 0 0 0 3px rgba(216, 141, 164, 0.13);
+}
+
+.submit-btn {
+    width: 100%;
+    margin-top: 30px;
+    padding: 16px;
+    border: none;
+    border-radius: 6px;
+    background: var(--dark-pink);
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.submit-btn:hover {
+    background: #A95F79;
+}
+
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 23px;
+    color: var(--dark-pink);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.error-message {
+    background: #FFF0F0;
+    color: #A33B50;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+.form-group ul.errorlist {
+    color: #C03955;
+    font-size: 13px;
+    list-style: none;
+}
+
+/* SUCCESS PAGE */
+
+.success-container {
+    max-width: 550px;
+    margin: 100px auto;
+    padding: 45px 30px;
+    text-align: center;
+    background: var(--white);
+    border-radius: 12px;
+    box-shadow: 0 10px 35px rgba(150, 90, 110, 0.12);
+}
+
+.success-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: var(--soft-pink);
+    color: var(--dark-pink);
+    font-size: 38px;
+    line-height: 65px;
+}
+
+.success-container h1 {
+    margin-bottom: 15px;
+    color: var(--dark-text);
+}
+
+.success-container p {
+    margin-bottom: 15px;
+    color: var(--light-text);
+    line-height: 1.7;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 950px) {
+    .service-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero {
+        min-height: 550px;
+    }
+
+    .about {
+        gap: 35px;
+        padding: 75px 7%;
+    }
+}
+
+@media (max-width: 650px) {
+    .navbar {
+        flex-direction: column;
+        gap: 18px;
+        padding: 20px 5%;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        min-height: 530px;
+        padding: 65px 7%;
+        background-position: center;
+    }
+
+    .hero h1 {
+        font-size: 45px;
+    }
+
+    .hero-label {
+        left: 7%;
+        right: auto;
+        font-size: 8px;
+    }
+
+    .welcome {
+        padding: 65px 8%;
+    }
+
+    .welcome h2,
+    .section-heading h2,
+    .features h2 {
+        font-size: 30px;
+    }
+
+    .services {
+        padding: 65px 7%;
+    }
+
+    .service-container {
+        grid-template-columns: 1fr;
+    }
+
+    .service-card img {
+        height: 260px;
+    }
+
+    .about {
+        flex-direction: column;
+        padding: 65px 7%;
+    }
+
+    .about-image img {
+        height: 300px;
+    }
+
+    .about h2 {
+        font-size: 32px;
+    }
+
+    .feature-container {
+        grid-template-columns: 1fr;
+    }
+
+    .banner-content h2 {
+        font-size: 32px;
+    }
+
+    .booking-heading h1 {
+        font-size: 32px;
+    }
+
+    .booking-card {
+        padding: 28px 20px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: auto;
+    }
+
+    .success-container {
+        margin: 50px 15px;
+    }
+}

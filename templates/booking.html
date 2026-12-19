@@ -1,0 +1,98 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Appointment | Aura Beauty Lounge</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="booking-page">
+
+<header class="navbar">
+    <div class="logo">Aura <span>Beauty Lounge</span></div>
+    <nav>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'home' %}#services">Services</a>
+        <a href="{% url 'home' %}#about">About</a>
+    </nav>
+</header>
+
+<section class="booking-hero">
+    <div class="booking-heading">
+        <p class="small-title">A LITTLE TIME FOR YOURSELF</p>
+        <h1>Book Your <span>Appointment</span></h1>
+        <p>Relax, refresh and feel beautiful. Reserve your special beauty session with us.</p>
+    </div>
+
+    <div class="booking-card">
+        <div class="form-heading">
+            <h2>Your Beauty Session</h2>
+            <p>Please fill in your details below.</p>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% if form.errors %}
+                <div class="error-message">
+                    Please check the details you entered.
+                </div>
+            {% endif %}
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Customer Name</label>
+                    {{ form.customer_name }}
+                    {{ form.customer_name.errors }}
+                </div>
+
+                <div class="form-group">
+                    <label>Mobile Number</label>
+                    {{ form.mobile_number }}
+                    {{ form.mobile_number.errors }}
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Email Address</label>
+                    {{ form.email }}
+                    {{ form.email.errors }}
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Select Beauty Service</label>
+                    {{ form.service }}
+                    {{ form.service.errors }}
+                </div>
+
+                <div class="form-group">
+                    <label>Booking Date</label>
+                    {{ form.booking_date }}
+                    {{ form.booking_date.errors }}
+                </div>
+
+                <div class="form-group">
+                    <label>Booking Time</label>
+                    {{ form.booking_time }}
+                    {{ form.booking_time.errors }}
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Confirm My Appointment
+            </button>
+        </form>
+
+        <a href="{% url 'home' %}" class="back-link">← Back to Home</a>
+    </div>
+</section>
+
+<footer>
+    <h2>Aura Beauty Lounge</h2>
+    <p>Beauty • Elegance • Confidence</p>
+    <p>© 2026 Aura Beauty Lounge. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
